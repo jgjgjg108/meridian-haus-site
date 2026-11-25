@@ -1432,6 +1432,7 @@
 
 <a href="#contact" class="floating-cta" id="floatingCta">Start a Project</a>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script>
   const tabs = document.querySelectorAll('.tab');
   const sections = document.querySelectorAll('.page');
@@ -1507,6 +1508,22 @@
   const inquiryForm = document.getElementById('inquiryForm');
   const formStatus = document.getElementById('formStatus');
 
+  /* Auto-reply to the person who inquired, sent through EmailJS after Formspree accepts the inquiry.
+     The IDs below are public by design (EmailJS keys live in the browser). */
+  const EMAILJS = { publicKey: 'FSQs9GclX4TdEQQog', serviceId: 'service_xaco9be', templateId: 'template_7uyrqam' };
+  function sendAutoReply(data) {
+    if (!window.emailjs || EMAILJS.publicKey.startsWith('YOUR_')) return;
+    const name = (data.get('name') || '').trim();
+    const type = (data.get('project_type') || '').trim();
+    emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, {
+      to_name: name.split(' ')[0] || 'there',
+      to_email: data.get('email'),
+      business: data.get('business') || '',
+      project_type: (!type || type === 'Not sure yet') ? 'project' : type,
+      message: data.get('message') || ''
+    }, { publicKey: EMAILJS.publicKey }).catch(() => {});
+  }
+
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1520,6 +1537,7 @@
           headers: { 'Accept': 'application/json' }
         });
         if (res.ok) {
+          sendAutoReply(new FormData(inquiryForm));
           inquiryForm.reset();
           formStatus.textContent = "Thank you — your inquiry is in. I'll be in touch within 2 business days.";
           formStatus.classList.add('visible');
