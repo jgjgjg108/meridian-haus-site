@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://meridianhaus.studio/assets/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Mrs+Saint+Delafield&family=La+Belle+Aurore&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #E5DFD0;
@@ -28,6 +28,23 @@
     --rust: #8B5A3C;
     --green-accent: #5B6A50;
     --line: rgba(54,40,32,0.16);
+    --paper-light: #EEE9DE;
+    --ink: #362820;
+    --ink-soft: #5C4C40;
+    --maroon: #6B1F28;
+    --line: rgba(54,40,32,0.16);
+    --pencil: #8C8378;
+    --terracotta: #B5694B;
+    --copper: 'Pinyon Script', cursive;
+    --card-terra: #A5624A;
+    --wax: #7A2430;        /* swap to #C27A2C for the amber wax from the board */
+    --wax-hi: #A8434F;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .21 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --script: 'Mrs Saint Delafield', cursive;
+    --hand: 'La Belle Aurore', cursive;
+    --mono: 'Courier Prime', monospace;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Jost', sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1068,11 +1085,208 @@
   .project-cta { font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); align-self: flex-start; transition: transform 0.35s ease, color 0.35s ease; }
   .project-card:hover .project-cta, .project-card:focus-visible .project-cta { transform: translateX(6px); color: var(--maroon); }
   @media (max-width: 780px) { .project-grid { grid-template-columns: 1fr; gap: 22px; } }
+  /* Portfolio videos: never show the phone's big play button over a card */
+  .project-media video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+  .project-media video::-webkit-media-controls { display: none !important; }
   .folio-spaced { margin-top: 96px; }
   @media (max-width: 720px) { .folio-spaced { margin-top: 64px; } }
+
+  /* ============ Redesign: Philosophy → Contact (stationery) ============ */
+  .btn-line { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; color: var(--ink); font-family: var(--sans); }
+  .btn-line:hover { color: var(--maroon); }
+  .reply .btn { cursor: pointer; }
+  /* the live .page is a flex column: auto margins would shrink these, so give them full width */
+  .sketch-wrap, .env-stage, .sketch-controls { width: 100%; }
+  @media (min-width: 761px) { .sketch-wrap { max-width: min(1000px, calc((100vh - 330px) * 1.43)) !important; } #process { padding-top: 110px !important; padding-bottom: 90px !important; } #process .section-head { margin-bottom: 28px; } }
+  #contact .reply a { font-size: inherit; border-bottom: 1px solid currentColor; padding-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .env-card, .sketch *, .reply * { transition: none !important; animation-duration: 0s !important; } }
+  /* ==========================================================
+     01 — PHILOSOPHY: the envelope
+     ========================================================== */
+  #philosophy .wrap { display: grid; grid-template-columns: 1fr minmax(280px, 420px); gap: 6vw; align-items: center; max-width: 1180px; }
+  .philosophy-lead { margin-top: 26px; font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; max-width: 30ch; color: var(--ink-soft); font-style: italic; }
+  .env-hint { margin-top: 30px; font-family: var(--hand); font-size: 1.05rem; color: var(--ink-soft); }
+  @media (max-width: 860px) {
+    #philosophy .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .env-stage { max-width: 340px; margin: 0 auto; }
+    .card-inner { padding: 11% 9% 0 !important; }
+    .card-inner .card-script { font-size: 1.9rem !important; }
+    .card-inner .card-rule { margin: 6px auto 9px !important; }
+    .card-inner ol { font-size: .54rem !important; line-height: 1.4 !important; }
+    .card-inner li + li { margin-top: 5px !important; }
+  }
+  /* Envelope: Julianna's photographed envelope (front cut out), with a real card rising from it */
+  .env-stage { position: relative; width: 100%; aspect-ratio: 664 / 805; --p: 0; }
+  .env-back { position: absolute; left: 0.6%; right: 0.6%; top: 46.7%; bottom: 0.8%; z-index: 0; background: #CFC7BA; background-image: linear-gradient(180deg, rgba(40,26,16,.16), rgba(40,26,16,0) 35%), var(--grain); box-shadow: 0 22px 26px -6px rgba(40,26,16,.28); }
+  .env-clip { position: absolute; left: 0; right: 0; top: 0; bottom: 1.7%; overflow: hidden; z-index: 1; }
+  .env-card {
+    position: absolute; left: 2.86%; width: 95.63%; top: 1.99%; height: 98%;
+    clip-path: url(#archClip); background: #EFEAE2;
+    transform: translateY(calc((1 - var(--p)) * 52.5%));
+    transition: transform .25s linear; will-change: transform;
+  }
+  .env-card::before {
+    content: ''; position: absolute; inset: 2.1% 2.7% 0; clip-path: url(#archClip);
+    background-color: var(--card-terra);
+    background-image: repeating-linear-gradient(0deg, rgba(255,240,225,.07) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(60,25,10,.06) 0 1px, transparent 1px 3px), var(--grain);
+  }
+  .card-inner { position: relative; text-align: center; padding: 15% 13% 0; color: #2A1710; }
+  .card-inner .card-script { font-family: var(--copper); font-size: clamp(2.3rem, 3.6vw, 3rem); line-height: 1.1; }
+  .card-inner .card-rule { width: 36px; height: 1px; background: currentColor; margin: 12px auto 16px; opacity: .45; }
+  .card-inner ol { list-style: none; font-family: var(--mono); font-size: clamp(.6rem, .88vw, .7rem); line-height: 1.5; letter-spacing: .03em; text-transform: uppercase; }
+  .card-inner li + li { margin-top: 9px; }
+  .env-front { position: absolute; left: 0; width: 100%; top: 47.45%; height: 52.55%; z-index: 2; display: block; pointer-events: none;
+    filter: drop-shadow(0 -1px 2px rgba(40,26,16,.18)); }
+
+  /* ==========================================================
+     02 — PROCESS: the sketch with notes around it
+     ========================================================== */
+  #process .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; max-width: 1180px; }
+  #process .head-row p { max-width: 38ch; color: var(--ink-soft); line-height: 1.65; font-size: .95rem; }
+  .sketch-wrap { max-width: 1000px; margin: 12px auto 0; position: relative; }
+  .sketch { width: 100%; height: auto; display: block; overflow: visible; }
+  .sketch .plate { opacity: 0; transform: translateY(8px); transform-box: fill-box; transition: opacity 1.2s ease, transform 1.2s ease; }
+  .sketch .img-emboss { opacity: 0; transition: opacity 2.4s ease; }
+  .sketch .note { opacity: 0; transition: opacity 1s ease; }
+  .sketch .note text { font-family: var(--hand); font-size: 17px; fill: #4A3A2F; }
+  .sketch .note text .t { font-size: 19px; fill: var(--ink); }
+  .sketch .note .lead { fill: none; stroke: #8C8378; stroke-width: .7; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease .2s; }
+  .sketch .note .mark { fill: none; stroke: #8C8378; stroke-width: 1; }
+  .sketch .note .mark.terra { stroke: var(--card-terra); stroke-width: 1.3; opacity: .8; }
+  /* states: sheet appears, notes arrive one by one, then the sketch settles into the emboss */
+  .sketch.s1 .plate { opacity: 1; transform: none; }
+  .sketch.s1 .n1, .sketch.s2 .n2, .sketch.s3 .n3, .sketch.s4 .n4, .sketch.s5 .n5 { opacity: 1; }
+  .sketch.s1 .n1 .lead, .sketch.s2 .n2 .lead, .sketch.s3 .n3 .lead, .sketch.s4 .n4 .lead, .sketch.s5 .n5 .lead { stroke-dashoffset: 0; }
+  .sketch.s5 .img-emboss { opacity: 1; }
+  .sketch-controls { display: flex; justify-content: center; gap: 28px; margin-top: 6px; }
+  .process-steps { display: none; list-style: none; margin-top: 28px; border-top: 1px solid var(--line); }
+  .process-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 6px 10px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.55; color: var(--ink-soft); }
+  .process-steps b { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--ink); display: block; }
+  .process-steps .n { font-size: .7rem; letter-spacing: .16em; color: var(--maroon); padding-top: 5px; }
+  @media (max-width: 760px) {
+    .sketch .note { display: none; }
+    .sketch-wrap { overflow: hidden; }
+    .sketch { width: 190%; margin: 0 0 0 -45%; }
+    .process-steps { display: block; }
+  }
+
+  /* ==========================================================
+     03 — SERVICES: ruled editorial grid
+     ========================================================== */
+  #services { background: var(--paper); background-image: var(--grain); }
+  .sheet { position: relative; max-width: 1240px; padding: 52px 56px 44px;
+    background: url(assets/paper/paper-smooth.webp?v=2) center / cover;
+    box-shadow: 0 1px 1px rgba(40,26,16,.12), 0 28px 50px -30px rgba(40,26,16,.5), 0 6px 14px -10px rgba(40,26,16,.3); }
+  .sheet .offer-grid, .sheet .intro, .sheet .not-sure { max-width: none; }
+  #services .folio { color: var(--ink); opacity: .8; }
+  @media (max-width: 760px) { .sheet { padding: 28px 18px 24px; } }
+  #services .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; max-width: 1180px; margin-bottom: 40px; }
+  #services .intro p { max-width: 42ch; color: var(--ink-soft); line-height: 1.65; font-size: .95rem; }
+  .offer-grid { display: grid; grid-template-columns: 150px repeat(3, 1fr); grid-template-rows: repeat(6, auto); max-width: 1180px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .offer-labels, .offer { display: grid; grid-row: 1 / span 6; grid-template-rows: subgrid; }
+  .offer { border-left: 1px solid var(--line); }
+  .offer > *, .offer-labels > * { padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .offer > *:last-child, .offer-labels > *:last-child { border-bottom: 0; }
+  .offer-labels > * { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); padding-left: 0; }
+  .offer .o-head { padding-top: 26px; }
+  .o-num { font-family: var(--serif); font-size: 2.8rem; line-height: 1; color: rgba(236,228,210,.9); text-shadow: -1px -1px 1px rgba(54,40,32,.38), 1px 1px 1px rgba(255,255,255,.85); }
+  .o-name { font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.1; margin-top: 10px; }
+  .o-flag { margin-top: 10px; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--maroon); }
+  .offer p { font-size: .92rem; line-height: 1.6; color: var(--ink-soft); }
+  .offer ul { list-style: none; font-size: .9rem; line-height: 1.5; }
+  .offer ul li { padding-left: 16px; position: relative; } .offer ul li + li { margin-top: 6px; }
+  .offer ul li::before { content: '—'; position: absolute; left: 0; color: var(--maroon); font-size: .8rem; }
+  .o-time { font-family: var(--serif); font-size: 1.25rem; }
+  .o-price { font-size: .9rem; color: var(--ink-soft); }
+  .offer.flagship { background: rgba(255,255,255,.18); }
+  .offer .lab { display: none; }
+  .not-sure { max-width: 1180px; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; font-size: .92rem; color: var(--ink-soft); }
+  .not-sure .hand { font-family: var(--hand); font-size: 1.05rem; color: var(--ink); }
+  @media (max-width: 900px) {
+    .offer-grid { grid-template-columns: 1fr; border: 0; gap: 18px; }
+    .offer-labels { display: none; }
+    .offer { grid-row: auto; display: block; border: 1px solid var(--line); background: rgba(255,255,255,.2); }
+    .offer .lab { display: block; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  }
+
+  /* ==========================================================
+     04 — STUDIO: founder note + principles
+     ========================================================== */
+  .studio-top { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: start; max-width: 1000px; }
+  .studio-top img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: saturate(.9) sepia(.05); display: block; }
+  .studio-note p { font-family: var(--serif); font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.55; color: var(--ink); max-width: 46ch; }
+  .studio-note p + p { margin-top: 14px; }
+  .signature { margin-top: 20px; display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+  .signature .sig { font-family: var(--script); font-size: 2.6rem; line-height: 1; color: var(--ink); }
+  .signature .loc { font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+  /* On the name: a small dictionary-style aside */
+  .name-note { margin-top: 56px; max-width: 1180px; display: grid; grid-template-columns: minmax(180px, 240px) 1fr minmax(220px, 320px); gap: 28px 44px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+  .name-note .nn-word { display: block; width: 100%; max-width: 230px; height: auto; align-self: center; }
+  .name-note dl { display: grid; gap: 10px; }
+  .name-note dl div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline; }
+  .name-note dt { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--maroon); }
+  .name-note dd { font-size: .88rem; line-height: 1.6; color: var(--ink-soft); }
+  .name-note dd i { font-family: var(--serif); margin-right: 4px; }
+  .name-note .nn-story { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.5; color: var(--ink-soft); }
+  @media (max-width: 900px) { .name-note { grid-template-columns: 1fr; gap: 16px; } }
+  /* Principles as a printed colophon: ruled band, hairline columns, no boxes */
+  .principles { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1180px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .principle { padding: 30px 26px 32px; }
+  .principle + .principle { border-left: 1px solid var(--line); }
+  .principle:first-child { padding-left: 0; }
+  .principle .pn { font-family: var(--serif); font-size: .95rem; letter-spacing: .2em; color: var(--maroon); }
+  .principle h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.35rem, 1.9vw, 1.6rem); line-height: 1.15; margin-top: 14px; }
+  .principle p { margin-top: 10px; font-size: .86rem; line-height: 1.6; color: var(--ink-soft); max-width: 26ch; }
+  @media (max-width: 900px) { .principles { grid-template-columns: 1fr 1fr; } .principle:nth-child(3) { border-left: 0; padding-left: 0; } .principle:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 560px) {
+    .studio-top { grid-template-columns: 110px 1fr; gap: 20px; }
+    .principles { grid-template-columns: 1fr; } .principle { padding: 22px 0 24px; border-left: 0 !important; } .principle + .principle { border-top: 1px solid var(--line); }
+  }
+
+  /* ==========================================================
+     05 — FAQ + REPLY CARD (the inquiry form)
+     ========================================================== */
+  #contact .wrap { display: grid; grid-template-columns: 1fr minmax(320px, 520px); gap: 6vw; max-width: 1180px; align-items: start; }
+  .invite { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.45; color: var(--ink-soft); margin-top: 20px; max-width: 30ch; }
+  .faq { margin-top: 34px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 17px 30px 17px 0; position: relative; font-family: var(--serif); font-size: 1.15rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 14px; font-family: var(--sans); font-size: 1.2rem; color: var(--maroon); transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 18px; font-size: .9rem; line-height: 1.65; color: var(--ink-soft); max-width: 52ch; }
+  .reply { position: relative; background: url(assets/paper/paper-fibrous.webp?v=2) center / cover; padding: 46px 42px 38px; box-shadow: 0 1px 1px rgba(40,26,16,.12), 0 26px 50px -28px rgba(40,26,16,.5), 0 6px 14px -10px rgba(40,26,16,.3); }
+  .reply::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(54,40,32,.2); pointer-events: none; }
+  .reply .r-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .reply .r-script { font-family: var(--script); font-size: 3.4rem; line-height: .9; margin-top: 18px; }
+  .reply .r-sub { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink-soft); margin-top: 2px; }
+  .reply form { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; transition: opacity .5s; }
+  .reply .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .reply label { display: flex; flex-direction: column; gap: 6px; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .reply input, .reply select, .reply textarea { font-family: var(--sans); font-size: .95rem; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 7px 2px; outline: none; resize: vertical; border-radius: 0; }
+  .reply input:focus, .reply select:focus, .reply textarea:focus { border-color: var(--maroon); }
+  .reply .send-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+  .reply .note { font-size: .78rem; color: var(--ink-soft); line-height: 1.5; max-width: 26ch; }
+  .reply .alt { margin-top: 20px; font-size: .8rem; color: var(--ink-soft); }
+  .stamp { position: absolute; right: 30px; bottom: 30px; width: 92px; aspect-ratio: 1; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%; background: radial-gradient(circle at 35% 30%, var(--wax-hi), var(--wax) 55%, #4E141C); box-shadow: 0 4px 8px rgba(54,40,32,.35), inset 0 -2px 4px rgba(0,0,0,.25); display: grid; place-items: center; opacity: 0; transform: scale(1.8) rotate(-12deg); pointer-events: none; }
+  .stamp span { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.5rem; color: rgba(40,8,12,.55); text-shadow: 1px 1px 0 rgba(255,255,255,.18); }
+  .stamp::before { content: ''; position: absolute; inset: 16%; border-radius: 50%; box-shadow: inset 1px 1px 2px rgba(0,0,0,.35), inset -1px -1px 1px rgba(255,255,255,.18); }
+  .reply.sealed form { opacity: .25; pointer-events: none; }
+  .reply.sealed .stamp { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) forwards; }
+  @keyframes stamp { to { opacity: 1; transform: scale(1) rotate(-6deg); } }
+  .sent-msg { display: none; margin-top: 18px; font-family: var(--hand); font-size: 1.15rem; color: var(--ink); }
+  .reply.sealed .sent-msg { display: block; }
+  @media (max-width: 900px) { #contact .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .reply { padding: 32px 22px 28px; } .reply .row { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="archClip" clipPathUnits="objectBoundingBox">
+    <path d="M0.4299,0 L0.4016,0.0051 L0.3795,0.0101 L0.3622,0.0152 L0.348,0.0203 L0.3339,0.0253 L0.3213,0.0304 L0.3118,0.0355 L0.3008,0.0406 L0.2929,0.0456 L0.2835,0.0507 L0.2756,0.0558 L0.2693,0.0608 L0.2614,0.0659 L0.2535,0.071 L0.2472,0.076 L0.2409,0.0811 L0.2362,0.0862 L0.2299,0.0913 L0.2252,0.0963 L0.2205,0.1014 L0.2173,0.1065 L0.2126,0.1115 L0.2079,0.1166 L0.2047,0.1217 L0.2016,0.1267 L0.1984,0.1318 L0.1953,0.1369 L0.1937,0.142 L0.1921,0.147 L0.189,0.1521 L0.1874,0.1572 L0.1858,0.1622 L0.1811,0.1673 L0.1701,0.1724 L0.1071,0.1774 L0.1008,0.1825 L0.0976,0.1876 L0.0976,0.1926 L0.0976,0.1977 L0.0961,0.2028 L0.0961,0.2079 L0.0945,0.2129 L0.0929,0.218 L0.0913,0.2231 L0.0898,0.2281 L0.0866,0.2332 L0.0835,0.2383 L0.0803,0.2433 L0.0772,0.2484 L0.0724,0.2535 L0.0677,0.2586 L0.0614,0.2636 L0.0567,0.2687 L0.0488,0.2738 L0.0425,0.2788 L0.0331,0.2839 L0.0205,0.289 L0.0063,0.294 L0,0.2991 L0,0.3042 L0,0.3093 L0,0.3143 L0.0016,0.3194 L0.0016,0.3245 L0.0016,0.3295 L0.0016,0.3346 L0.0016,0.3397 L0.0016,0.3447 L0.0016,0.3498 L0.0016,0.3549 L0.0016,0.3599 L0.0016,0.365 L0.0016,0.3701 L0.0031,0.3752 L0.0031,0.3802 L0.0031,0.3853 L0.0031,0.3904 L0.0031,0.3954 L0.0031,0.4005 L0.0031,0.4056 L0.0031,0.4106 L0.0016,0.4157 L0.0016,0.4208 L0.0016,0.4259 L0.0016,0.4309 L0.0016,0.436 L0.0016,0.4411 L0,0.4461 L0,1 L1,1 L0.9969,0.4461 L0.9969,0.4411 L0.9969,0.436 L0.9953,0.4309 L0.9953,0.4259 L0.9953,0.4208 L0.9953,0.4157 L0.9953,0.4106 L0.9953,0.4056 L0.9953,0.4005 L0.9953,0.3954 L0.9969,0.3904 L0.9969,0.3853 L0.9969,0.3802 L0.9969,0.3752 L0.9969,0.3701 L0.9984,0.365 L0.9984,0.3599 L0.9984,0.3549 L0.9984,0.3498 L0.9984,0.3447 L1,0.3397 L1,0.3346 L1,0.3295 L1,0.3245 L1,0.3194 L1,0.3143 L0.9969,0.3093 L0.9921,0.3042 L0.9827,0.2991 L0.9732,0.294 L0.9638,0.289 L0.9559,0.2839 L0.948,0.2788 L0.9417,0.2738 L0.9354,0.2687 L0.9307,0.2636 L0.926,0.2586 L0.9228,0.2535 L0.9197,0.2484 L0.9165,0.2433 L0.915,0.2383 L0.9118,0.2332 L0.9102,0.2281 L0.9102,0.2231 L0.9087,0.218 L0.9087,0.2129 L0.9071,0.2079 L0.9071,0.2028 L0.9071,0.1977 L0.9055,0.1926 L0.9024,0.1876 L0.8772,0.1825 L0.8283,0.1774 L0.8189,0.1724 L0.8142,0.1673 L0.8126,0.1622 L0.8094,0.1572 L0.8079,0.1521 L0.8047,0.147 L0.8031,0.142 L0.8,0.1369 L0.7969,0.1318 L0.7937,0.1267 L0.7906,0.1217 L0.7874,0.1166 L0.7827,0.1115 L0.778,0.1065 L0.7748,0.1014 L0.7701,0.0963 L0.7638,0.0913 L0.7591,0.0862 L0.7543,0.0811 L0.748,0.076 L0.7417,0.071 L0.7339,0.0659 L0.7276,0.0608 L0.7197,0.0558 L0.7118,0.0507 L0.7039,0.0456 L0.6929,0.0406 L0.6835,0.0355 L0.6724,0.0304 L0.6598,0.0253 L0.6472,0.0203 L0.6331,0.0152 L0.6157,0.0101 L0.5953,0.0051 L0.5669,0 Z"/>
+  </clipPath>
+</defs></svg>
 
 <nav class="tabs" id="tabs">
   <div class="tab-logo"><img src="assets/logo.webp" alt="Meridian Haus mark"></div>
@@ -1080,7 +1294,7 @@
   <div class="tab" data-target="work"><span>Portfolio</span></div>
   <div class="tab" data-target="philosophy"><span>Philosophy</span></div>
   <div class="tab" data-target="services"><span>Services</span></div>
-  <div class="tab" data-target="about"><span>About</span></div>
+  <div class="tab" data-target="studio"><span>Studio</span></div>
   <div class="tab" data-target="contact"><span>Contact</span></div>
 </nav>
 
@@ -1093,7 +1307,7 @@
   <a data-target="work">Portfolio</a>
   <a data-target="philosophy">Philosophy</a>
   <a data-target="services">Services</a>
-  <a data-target="about">About</a>
+  <a data-target="studio">Studio</a>
   <a data-target="contact">Contact</a>
 </div>
 
@@ -1176,257 +1390,251 @@
     <div class="folio folio-spaced">No. 002 — Work</div>
   </section>
 
-  <!-- PHILOSOPHY -->
-  <section class="page" id="philosophy" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
-    <div class="section-head">
-      <div class="eyebrow">A Matter of Perception</div>
-      <h2>What we believe</h2>
-    </div>
-    <div class="philosophy-inner">
-      <p class="philosophy-lead">The strongest brands don't ask for attention. They earn trust through consistency, restraint, and intention. That's the standard we design toward.</p>
-      <div class="belief-list">
-        <div class="belief-item">We believe thoughtful brands become trusted brands.</div>
-        <div class="belief-item">We believe restraint communicates confidence.</div>
-        <div class="belief-item">We believe craftsmanship can be felt before it is understood.</div>
-        <div class="belief-item">We believe a business should look as established as the vision behind it.</div>
-        <div class="belief-item">We believe every detail teaches someone how to value you.</div>
+<!-- ============ 01 PHILOSOPHY — envelope ============ -->
+<section class="page" id="philosophy" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <div class="wrap">
+    <div>
+      <div class="section-head">
+        <div class="eyebrow">A Matter of Perception</div>
+        <h2>What we believe</h2>
       </div>
+      <p class="philosophy-lead">The strongest brands don't ask for attention. They earn trust through consistency, restraint, and intention.</p>
+      <p class="env-hint">— a letter to the brands we make things for</p>
     </div>
-    <div class="folio folio-spaced">No. 003 — Philosophy</div>
-  </section>
+    <div class="env-stage" id="envelope" aria-label="An envelope; a terracotta card rises out of it as you scroll">
+      <div class="env-back"></div>
+      <div class="env-clip">
+        <div class="env-card"><div class="card-inner">
+          <div class="card-script">We believe</div>
+          <div class="card-rule"></div>
+          <ol>
+            <li>Thoughtful brands become trusted brands.</li>
+            <li>Restraint communicates confidence.</li>
+            <li>Craftsmanship can be felt before it is understood.</li>
+            <li>A business should look as established as the vision behind it.</li>
+            <li>Every detail teaches someone how to value you.</li>
+          </ol>
+        </div></div>
+      </div>
+      <img class="env-front" src="assets/envelope-front.webp" alt="">
+    </div>
+  </div>
+  <div class="folio folio-spaced">No. 003 — Philosophy</div>
+</section>
 
-  <!-- PROCESS -->
-  <section class="page" id="process" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+<!-- ============ 02 PROCESS — the sketch ============ -->
+<section class="page" id="process" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <div class="head-row">
     <div class="section-head">
       <div class="eyebrow">How It Comes Together</div>
-      <h2>The Process</h2>
+      <h2>From first sketch to launch</h2>
     </div>
-    <div class="process-list">
-      <div class="process-row">
-        <div class="num">01</div>
-        <div>
-          <h3>Discovery</h3>
-          <p>Understanding the brand's world before drawing a single element — audience, ambition, and the gap between how it's perceived today and how it deserves to be seen.</p>
-        </div>
-      </div>
-      <div class="process-row">
-        <div class="num">02</div>
-        <div>
-          <h3>Strategy</h3>
-          <p>Positioning, voice, and the point of view the brand will hold — the foundation every visual decision gets measured against.</p>
-        </div>
-      </div>
-      <div class="process-row">
-        <div class="num">03</div>
-        <div>
-          <h3>Creative Direction</h3>
-          <p>Moodboards, palette, and typography direction — the world the brand will live inside, agreed before a single asset is finalized.</p>
-        </div>
-      </div>
-      <div class="process-row">
-        <div class="num">04</div>
-        <div>
-          <h3>Design</h3>
-          <p>Identity, packaging, and digital presence, built out in full — considered, refined, and tested against the strategy set at the start.</p>
-        </div>
-      </div>
-      <div class="process-row">
-        <div class="num">05</div>
-        <div>
-          <h3>Launch</h3>
-          <p>Final assets delivered, the presence goes live — ready to represent the business at full strength from day one.</p>
-        </div>
-      </div>
-    </div>
-    <div class="folio folio-spaced">No. 004 — Process</div>
-  </section>
+    <p>Five stages, with a check-in at every one — never a single reveal at the end.</p>
+  </div>
 
-  <!-- TRUST / SELECTED EXPERIENCE -->
-  <section class="page" id="trust" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
-    <div class="section-head">
-      <div class="eyebrow">Selected Experience</div>
-      <h2>How we work</h2>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="eyebrow">Principles</div>
-        <h3>Restraint over decoration</h3>
-        <p>Every addition has to earn its place. If it doesn't serve the brand's story, it doesn't ship.</p>
-      </div>
-      <div class="trust-item">
-        <div class="eyebrow">Capabilities</div>
-        <h3>Identity through digital</h3>
-        <p>Brand strategy, identity systems, packaging, lookbooks, and fully custom-coded websites — one team across the whole presence.</p>
-      </div>
-      <div class="trust-item">
-        <div class="eyebrow">Industries</div>
-        <h3>Boutique &amp; ambitious</h3>
-        <p>Hospitality, fragrance, stationery, wellness, and architecture — brands that want to look established before the world catches up.</p>
-      </div>
-      <div class="trust-item">
-        <div class="eyebrow">Approach</div>
-        <h3>Considered, not fast</h3>
-        <p>Every project starts with the brand's world, not a template — the same standard applied whether it's a lookbook or a full launch.</p>
-      </div>
-    </div>
-    <div class="folio folio-spaced">No. 005 — Selected Experience</div>
-  </section>
+  <div class="sketch-wrap">
+    <svg class="sketch" id="sketch" viewBox="0 0 800 560" role="img" aria-label="A CK monogram pencil sketch on a sheet of paper, with handwritten notes for the five stages of the process; it then becomes a blind-embossed mark.">
+      <defs>
+        <filter id="plateShadow" x="-6%" y="-6%" width="112%" height="118%">
+          <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#281A10" flood-opacity=".2"/>
+          <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#281A10" flood-opacity=".14"/>
+        </filter>
+        <radialGradient id="featherG" cx="50%" cy="50%" r="50%">
+          <stop offset="72%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
+        </radialGradient>
+        <mask id="feather" maskContentUnits="userSpaceOnUse"><ellipse cx="400" cy="275" rx="200" ry="262" fill="url(#featherG)"/></mask>
+      </defs>
 
-  <!-- TESTIMONIALS — commented out until real client quotes are available
-  <section class="page" id="testimonials" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
-    <div class="section-head">
-      <div class="eyebrow">In Their Words</div>
-      <h2>What it's like to work together</h2>
-    </div>
-    <div class="testimonial-grid">
-      <div class="testimonial-card">
-        <p class="testimonial-quote">"[Drop in a short client quote here — what changed for their brand, or what it was like working together.]"</p>
-        <div class="testimonial-attribution">— Client Name, Project</div>
-      </div>
-      <div class="testimonial-card">
-        <p class="testimonial-quote">"[A second quote — specific outcomes land better than general praise: a launch, a reaction, a result.]"</p>
-        <div class="testimonial-attribution">— Client Name, Project</div>
-      </div>
-      <div class="testimonial-card">
-        <p class="testimonial-quote">"[A third, if you have one — three is usually enough to feel like a pattern rather than a fluke.]"</p>
-        <div class="testimonial-attribution">— Client Name, Project</div>
-      </div>
-    </div>
-    <div class="folio">No. 006 — Testimonials</div>
-  </section>
-  -->
+      <!-- one sheet of paper: the sketch, its notes in the margins, then the emboss -->
+      <g class="plate">
+        <rect x="16" y="8" width="768" height="536" fill="#E7E2D7" filter="url(#plateShadow)"/>
+        <g mask="url(#feather)">
+          <image class="img-sketch" href="assets/process/monogram-sketch.webp" x="212.5" y="25" width="375" height="500" preserveAspectRatio="xMidYMid slice"/>
+          <image class="img-emboss" href="assets/process/monogram-emboss.webp?v=2" x="212.5" y="25" width="375" height="500" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </g>
 
-  <!-- ABOUT / FOUNDER -->
-  <section class="page" id="about" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
-    <div class="section-head">
-      <div class="eyebrow">Point of View</div>
-      <h2>The studio</h2>
-    </div>
-    <div class="about-inner">
-      <div class="about-photo">
-        <img src="assets/contact/founder.jpg" alt="Julianna Gimelli, Founder of Meridian Haus">
-        <div class="photo-caption">Julianna Gimelli, Founder</div>
-      </div>
-      <div class="about-text">
-        <p>Meridian Haus was founded on a simple belief: a brand's presence should never undersell what it actually offers. Too many boutique businesses and small brands settle for looking small because that's what's available at their budget — templated, generic, forgettable.</p>
-        <p>Every project starts the same way — by asking what makes this brand's world unlike anyone else's, and building outward from there. The result is work that reads as considered rather than convenient, whether it's a lookbook, an identity system, or a full digital presence.</p>
-        <p>Based in Cardiff-by-the-Sea, working with clients wherever they are.</p>
-      </div>
-    </div>
-    <div class="folio">No. 006 — About</div>
-  </section>
+      <!-- annotations: handwritten in the margins, hairline leaders to small circles on the mark -->
+      <g class="note n1">
+        <text x="128" y="70" text-anchor="middle"><tspan class="t">01 · Discovery</tspan><tspan x="128" dy="24">whose world is this,</tspan><tspan x="128" dy="22">and who is it for?</tspan></text>
+        <path class="lead" pathLength="1" d="M176 126 L313 214"/>
+        <circle class="mark terra" cx="322" cy="220" r="11"/>
+      </g>
+      <g class="note n2">
+        <text x="126" y="398" text-anchor="middle"><tspan class="t">02 · Strategy</tspan><tspan x="126" dy="24">the point of view every</tspan><tspan x="126" dy="22">choice answers to</tspan></text>
+        <path class="lead" pathLength="1" d="M190 376 L325 344"/>
+        <circle class="mark" cx="336" cy="340" r="11"/>
+      </g>
+      <g class="note n3">
+        <text x="666" y="62" text-anchor="middle"><tspan class="t">03 · Creative direction</tspan><tspan x="666" dy="24">palette, type &amp; mood</tspan></text>
+        <g class="swatches">
+          <circle cx="630" cy="120" r="8" fill="#E5DFD0" stroke="#8C8378" stroke-width=".6"/>
+          <circle cx="652" cy="120" r="8" fill="#362820"/>
+          <circle cx="674" cy="120" r="8" fill="var(--card-terra)"/>
+          <text x="690" y="127" font-family="Cormorant Garamond" font-style="italic" font-size="19" fill="#362820">Aa</text>
+        </g>
+        <path class="lead" pathLength="1" d="M614 136 L506 198"/>
+        <circle class="mark terra" cx="497" cy="204" r="11"/>
+      </g>
+      <g class="note n4">
+        <text x="672" y="300" text-anchor="middle"><tspan class="t">04 · Design</tspan><tspan x="672" dy="24">identity, packaging &amp;</tspan><tspan x="672" dy="22">digital, built in full</tspan></text>
+        <path class="lead" pathLength="1" d="M604 330 L498 348"/>
+        <circle class="mark" cx="487" cy="350" r="11"/>
+      </g>
+      <g class="note n5">
+        <text x="660" y="452" text-anchor="middle"><tspan class="t">05 · Launch</tspan><tspan x="660" dy="24">pressed into paper,</tspan><tspan x="660" dy="22">at full strength</tspan></text>
+        <path class="lead" pathLength="1" d="M584 462 L418 412"/>
+        <circle class="mark terra" cx="407" cy="408" r="11"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sketch-controls"><button class="btn-line" id="replay" type="button">↻ Play it again</button></div>
 
-  <!-- SERVICES -->
-  <section class="page" id="services" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <!-- shown on phones (and to screen readers) in place of the annotations -->
+  <ol class="process-steps">
+    <li><span class="n">01</span><span><b>Discovery</b>Understanding the brand's world, its audience, and how it deserves to be seen.</span></li>
+    <li><span class="n">02</span><span><b>Strategy</b>Positioning and voice: the point of view every visual choice is measured against.</span></li>
+    <li><span class="n">03</span><span><b>Creative direction</b>Moodboards, palette, and typography, agreed before anything is finalized.</span></li>
+    <li><span class="n">04</span><span><b>Design</b>Identity, packaging, and digital presence, built out in full.</span></li>
+    <li><span class="n">05</span><span><b>Launch</b>Final assets delivered and live, at full strength from day one.</span></li>
+  </ol>
+  <div class="folio folio-spaced">No. 004 — Process</div>
+</section>
+
+<!-- ============ 03 SERVICES — ruled grid ============ -->
+<section class="page" id="services" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <div class="sheet">
+  <div class="intro">
     <div class="section-head">
       <div class="eyebrow">Who Belongs Here</div>
       <h2>Three ways in</h2>
     </div>
-    <p class="services-note">Every project is quoted to its own scope — there's no one-size price because there's no one-size brand. Tell me what you're building and you'll get a proposal built around it, not a template.</p>
-    <div class="services-list">
-      <div class="service-row">
-        <div class="num">01</div>
-        <h3>Signature Lookbook</h3>
-        <div class="service-desc">
-          <p>A visual story document that captures your brand's world — concept, palette, typography, and a fully designed lookbook ready to present, publish, or pitch with.</p>
-          <span class="flag">Best for brands with an existing identity</span>
-        </div>
+    <p>Every project is quoted to its own scope. Pick the closest fit and you'll get a proposal built around what you actually need.</p>
+  </div>
+
+  <div class="offer-grid">
+    <div class="offer-labels" aria-hidden="true">
+      <div></div><div>What it is</div><div>What you get</div><div>Timeline &amp; investment</div><div></div>
+    </div>
+
+    <article class="offer">
+      <div class="o-head"><div class="o-num">01</div><h3 class="o-name">Signature Lookbook</h3><div class="o-flag">For brands with an existing identity</div></div>
+      <div><span class="lab">What it is</span><p>A visual story of your brand's world, ready to present, publish, or pitch with.</p></div>
+      <div><span class="lab">What you get</span><ul><li>Concept &amp; moodboard</li><li>Palette &amp; typography direction</li><li>A fully designed lookbook</li></ul></div>
+      <div><span class="lab">Timeline &amp; investment</span><div class="o-price">Quoted to scope</div></div>
+      <div><a class="btn-line inquire" href="#contact" data-type="Signature Lookbook">Inquire about this →</a></div>
+    </article>
+
+    <article class="offer">
+      <div class="o-head"><div class="o-num">02</div><h3 class="o-name">Brand Identity System</h3><div class="o-flag">For launches &amp; rebrands</div></div>
+      <div><span class="lab">What it is</span><p>A considered visual language, built from the ground up to hold as you grow.</p></div>
+      <div><span class="lab">What you get</span><ul><li>Logo &amp; supporting marks</li><li>Palette &amp; typography</li><li>Brand guidelines</li></ul></div>
+      <div><span class="lab">Timeline &amp; investment</span><div class="o-price">Quoted to scope</div></div>
+      <div><a class="btn-line inquire" href="#contact" data-type="Brand Identity System">Inquire about this →</a></div>
+    </article>
+
+    <article class="offer flagship">
+      <div class="o-head"><div class="o-num">03</div><h3 class="o-name">Full Brand + Digital Launch</h3><div class="o-flag">The flagship</div></div>
+      <div><span class="lab">What it is</span><p>The complete build: your identity system plus a custom-designed, custom-coded website.</p></div>
+      <div><span class="lab">What you get</span><ul><li>Everything in the Identity System</li><li>Custom-designed website</li><li>Custom-coded build &amp; launch</li></ul></div>
+      <div><span class="lab">Timeline &amp; investment</span><div class="o-price">Quoted to scope</div></div>
+      <div><a class="btn inquire" href="#contact" data-type="Full Brand + Digital Launch">Inquire about this →</a></div>
+    </article>
+  </div>
+
+  <div class="not-sure">
+    <span class="hand">Not sure which fits — or only need a logo, or only a site?</span>
+    <a class="btn-line inquire" href="#contact" data-type="Not sure yet">Tell me what you're building →</a>
+  </div>
+  </div>
+  <div class="folio folio-spaced">No. 005 — Services</div>
+</section>
+
+<!-- ============ 04 STUDIO — founder + principles ============ -->
+<section class="page" id="studio" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <div class="section-head" style="margin-bottom:36px">
+    <div class="eyebrow">Point of View</div>
+    <h2>The studio</h2>
+  </div>
+  <div class="studio-top">
+    <img src="assets/contact/founder.jpg" alt="Julianna Gimelli, founder of Meridian Haus">
+    <div class="studio-note">
+      <p>Meridian Haus was founded on a simple belief: a brand's presence should never undersell what it actually offers. Too many boutique businesses settle for looking small because that's what's available at their budget.</p>
+      <p>Every project starts by asking what makes this brand's world unlike anyone else's, and builds outward from there.</p>
+      <div class="signature"><span class="sig">Julianna Gimelli</span><span class="loc">Founder · Cardiff-by-the-Sea · working everywhere</span></div>
+    </div>
+  </div>
+
+  <aside class="name-note" aria-label="On the name">
+    <img class="nn-word" src="assets/wordmark.png" alt="Meridian Haus">
+    <dl>
+      <div><dt>meridian</dt><dd><i>n.</i> the line the sun crosses at its highest point of the day; a peak.</dd></div>
+      <div><dt>haus</dt><dd><i>n.</i> house; a place where things are made by hand.</dd></div>
+    </dl>
+    <p class="nn-story">Every brand has a meridian, the moment it is seen at its highest. Meridian Haus is the house built to hold it there.</p>
+  </aside>
+
+  <div class="principles" id="principles">
+    <div class="principle"><div class="pn">I.</div><h3>Restraint over decoration</h3><p>Every addition has to earn its place, or it doesn't ship.</p></div>
+    <div class="principle"><div class="pn">II.</div><h3>Identity through digital</h3><p>Strategy, identity, packaging, lookbooks, and custom-coded sites. One studio.</p></div>
+    <div class="principle"><div class="pn">III.</div><h3>Boutique &amp; ambitious</h3><p>Hospitality, fragrance, stationery, wellness, architecture.</p></div>
+    <div class="principle"><div class="pn">IV.</div><h3>Considered, not fast</h3><p>Every project starts with the brand's world, never a template.</p></div>
+  </div>
+  <div class="folio folio-spaced">No. 006 — Studio</div>
+</section>
+
+<!-- ============ 05 FAQ + REPLY CARD ============ -->
+<section class="page" id="contact" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
+  <div class="wrap">
+    <div>
+      <div class="section-head">
+        <div class="eyebrow">Start a Project</div>
+        <h2>Your turn to write</h2>
       </div>
-      <div class="service-row">
-        <div class="num">02</div>
-        <h3>Brand Identity System</h3>
-        <div class="service-desc">
-          <p>Your business, given a considered visual language from the ground up — logo, palette, typography, and brand guidelines built to hold up as you grow.</p>
-          <span class="flag">Best for launches and rebrands</span>
-        </div>
-      </div>
-      <div class="service-row">
-        <div class="num">03</div>
-        <h3>Full Brand + Digital Launch</h3>
-        <div class="service-desc">
-          <p>The complete build — brand identity system paired with a custom-designed, custom-coded site, launched and ready to represent you at full strength.</p>
-          <span class="flag">The flagship offering</span>
-        </div>
+      <p class="invite">If this perspective resonates with yours, we'd love to hear what you're building.</p>
+      <div class="faq">
+        <details><summary>What happens after I send this?</summary><p>A reply within 2 business days, then a short call to talk through scope before any proposal. After that, check-ins at each stage of the process.</p></details>
+        <details><summary>What do you need from me to start?</summary><p>A sense of the brand's world: who it's for, what makes it different, any existing assets, and a rough budget and timeline. Nothing needs to be polished; that's what discovery is for.</p></details>
+        <details><summary>How long does a project take?</summary><p>Most run from a week to a month. A lookbook takes 1–2 weeks and a website 1–3 weeks. Apps take longer, up to two months with the App Store launch.</p></details>
+        <details><summary>What if I only need part of this?</summary><p>Just a logo, or just a website, is welcome. Choose "Not sure yet" and describe it; every project is quoted to what you actually need.</p></details>
       </div>
     </div>
-    <div class="folio folio-spaced">No. 007 — Services</div>
-  </section>
 
-  <!-- FAQ -->
-  <section class="page" id="faq" style="height:auto; min-height:100vh; padding-top:140px; padding-bottom:140px;">
-    <div class="section-head">
-      <div class="eyebrow">Before You Reach Out</div>
-      <h2>A few practical questions</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-row">
-        <h3>What do you need from me to start?</h3>
-        <p>A sense of the brand's world — who it's for, what makes it different, any existing assets (old logo, photos, brand notes), and a rough sense of budget and timeline. Nothing needs to be polished; that's what the discovery phase is for.</p>
-      </div>
-      <div class="faq-row">
-        <h3>How long does a project take?</h3>
-        <p>It depends on scope, but most projects run anywhere from a week to a month. A lookbook for a redesign or launch takes 1–2 weeks, and a full website 1–3 weeks. Apps take longer — plan for up to two months to get through the App Store launch process.</p>
-      </div>
-      <div class="faq-row">
-        <h3>Do we get on a call?</h3>
-        <p>Yes — after you reach out, expect a short call to talk through scope before any proposal, and check-ins at each phase of the process rather than a single reveal at the end.</p>
-      </div>
-      <div class="faq-row">
-        <h3>What if I only need part of this — just a logo, or just a website?</h3>
-        <p>That's exactly what the Signature Lookbook and smaller-scope engagements are for. Every project is quoted to what you actually need, not a fixed package.</p>
-      </div>
-    </div>
-    <div class="folio folio-spaced">No. 008 — FAQ</div>
-  </section>
-
-  <!-- PAUSE 5 — before the invitation -->
-  <section class="page pause-section" id="pause-5" style="height:auto;">
-    <p>If this perspective resonates with yours, we'd love to hear what you're building.</p>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="page" id="contact" style="height:auto; min-height:100vh;">
-    <div class="contact-grid">
-      <div>
-        <div class="section-head">
-          <div class="eyebrow">Start a Project</div>
-          <h2>Let's build your presence</h2>
+    <div class="reply" id="reply">
+      <div class="r-top"><span>Réponse</span><span>No. 009</span></div>
+      <div class="r-script">Write back</div>
+      <div class="r-sub">Let's build your presence.</div>
+      <form id="inquiryForm" action="https://formspree.io/f/mnpppgpd" method="POST">
+        <input type="hidden" name="_subject" value="New inquiry — Meridian Haus site">
+        <div class="row">
+          <label>Name<input type="text" name="name" id="f-name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
         </div>
-        <form class="contact-form" id="inquiryForm" action="https://formspree.io/f/mnpppgpd" method="POST">
-          <input type="hidden" name="_subject" value="New inquiry — Meridian Haus site">
-          <div class="form-row">
-            <label>Name<input type="text" name="name" required></label>
-            <label>Email<input type="email" name="email" required></label>
-          </div>
-          <div class="form-row">
-            <label>Business / Brand<input type="text" name="business"></label>
-            <label>Project Type
-              <select name="project_type">
-                <option>Signature Lookbook</option>
-                <option>Brand Identity System</option>
-                <option>Full Brand + Digital Launch</option>
-                <option>Not sure yet</option>
-              </select>
-            </label>
-          </div>
-          <label>Tell me about your project
-            <textarea name="message" rows="4" required></textarea>
+        <div class="row">
+          <label>Business / Brand<input type="text" name="business"></label>
+          <label>Project type
+            <select name="project_type" id="f-type">
+              <option>Signature Lookbook</option>
+              <option>Brand Identity System</option>
+              <option>Full Brand + Digital Launch</option>
+              <option selected>Not sure yet</option>
+            </select>
           </label>
-          <button type="submit" class="btn">Send Inquiry →</button>
-          <p class="form-status" id="formStatus"></p>
-        </form>
-        <div class="contact-alt">
-          Prefer email? <a href="mailto:hello@meridianhaus.studio?subject=New%20project%20enquiry">hello@meridianhaus.studio</a>
         </div>
-        <p class="contact-response-note">Typically a reply within 2 business days, followed by a short call to talk through scope.</p>
-      </div>
-      <div class="contact-photo">
-        <img src="assets/contact/founder.jpg" alt="Julianna Gimelli, Founder of Meridian Haus">
-        <div class="photo-caption">Julianna Gimelli, Founder</div>
-      </div>
+        <label>Tell me about your project<textarea name="message" rows="3" required></textarea></label>
+        <div class="send-row">
+          <button class="btn" type="submit">Seal &amp; send →</button>
+          <span class="note">Reply within 2 business days, then a short call.</span>
+        </div>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+      <p class="sent-msg">Sealed and sent. I'll write back within two business days. — J.</p>
+      <p class="alt">Prefer email? <a href="mailto:hello@meridianhaus.studio?subject=New%20project%20enquiry">hello@meridianhaus.studio</a></p>
+      <div class="stamp" aria-hidden="true"><span>MH</span></div>
     </div>
-    <div class="folio folio-spaced">No. 009 — Contact</div>
-  </section>
+  </div>
+  <div class="folio folio-spaced">No. 007 — Contact</div>
+</section>
 
 </div>
 
@@ -1539,8 +1747,9 @@
         if (res.ok) {
           sendAutoReply(new FormData(inquiryForm));
           inquiryForm.reset();
-          formStatus.textContent = "Thank you — your inquiry is in. I'll be in touch within 2 business days.";
-          formStatus.classList.add('visible');
+          formStatus.textContent = '';
+          formStatus.classList.remove('visible');
+          document.getElementById('reply').classList.add('sealed');
         } else {
           formStatus.textContent = "Something went wrong sending that — please email hello@meridianhaus.studio directly.";
           formStatus.classList.add('visible');
@@ -1549,10 +1758,67 @@
         formStatus.textContent = "Something went wrong sending that — please email hello@meridianhaus.studio directly.";
         formStatus.classList.add('visible');
       }
-      submitBtn.textContent = 'Send Inquiry →';
+      submitBtn.textContent = 'Seal & send →';
       submitBtn.disabled = false;
     });
   }
+
+  /* Portfolio videos play on their own as they scroll into view (and pause when off screen).
+     Phones that block autoplay (e.g. iPhone Low Power Mode) get another try on the first touch. */
+  (function () {
+    const vids = Array.from(document.querySelectorAll('.project-media video'));
+    if (!vids.length) return;
+    vids.forEach(v => { v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.removeAttribute('controls'); });
+    const tryPlay = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) tryPlay(e.target); else e.target.pause();
+    }), { threshold: 0.25 });
+    vids.forEach(v => io.observe(v));
+    const wake = () => vids.forEach(v => {
+      const r = v.getBoundingClientRect();
+      if (v.paused && r.bottom > 0 && r.top < innerHeight) tryPlay(v);
+    });
+    ['touchstart', 'touchend', 'click'].forEach(t => document.addEventListener(t, wake, { passive: true }));
+  })();
+
+  /* ---- Redesign: envelope card rises with scroll, sketch becomes emboss, inquiry links preselect ---- */
+  (function () {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scroller = document.getElementById('binder') || window;
+    const env = document.getElementById('envelope');
+    if (env) {
+      const envUpdate = () => {
+        if (reduce) { env.style.setProperty('--p', 1); return; }
+        const r = env.getBoundingClientRect();
+        let p = (innerHeight * 0.8 - r.top) / (innerHeight * 0.5);
+        p = Math.min(1, Math.max(0, p));
+        p = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        env.style.setProperty('--p', p.toFixed(3));
+      };
+      scroller.addEventListener('scroll', envUpdate, { passive: true });
+      addEventListener('resize', envUpdate); envUpdate();
+    }
+    const sketch = document.getElementById('sketch');
+    if (sketch) {
+      const timings = [150, 1300, 2400, 3500, 4800];
+      let timers = [];
+      const playSketch = () => {
+        timers.forEach(clearTimeout); timers = [];
+        sketch.classList.remove('s1','s2','s3','s4','s5');
+        if (reduce) { sketch.classList.add('s1','s2','s3','s4','s5'); return; }
+        void sketch.getBoundingClientRect();
+        timings.forEach((t, i) => timers.push(setTimeout(() => sketch.classList.add('s' + (i + 1)), t)));
+      };
+      new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { playSketch(); o.disconnect(); } }), { threshold: .45 }).observe(sketch);
+      const replay = document.getElementById('replay');
+      if (replay) replay.addEventListener('click', playSketch);
+    }
+    const typeSel = document.getElementById('f-type');
+    document.querySelectorAll('.inquire').forEach(a => a.addEventListener('click', () => {
+      if (typeSel) typeSel.value = a.dataset.type;
+      setTimeout(() => { const n = document.getElementById('f-name'); if (n) n.focus({ preventScroll: true }); }, 700);
+    }));
+  })();
 </script>
 
 </body>
