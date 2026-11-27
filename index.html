@@ -1085,9 +1085,6 @@
   .project-cta { font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); align-self: flex-start; transition: transform 0.35s ease, color 0.35s ease; }
   .project-card:hover .project-cta, .project-card:focus-visible .project-cta { transform: translateX(6px); color: var(--maroon); }
   @media (max-width: 780px) { .project-grid { grid-template-columns: 1fr; gap: 22px; } }
-  /* Portfolio videos: never show the phone's big play button over a card */
-  .project-media video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
-  .project-media video::-webkit-media-controls { display: none !important; }
   .folio-spaced { margin-top: 96px; }
   @media (max-width: 720px) { .folio-spaced { margin-top: 64px; } }
 
@@ -1339,7 +1336,7 @@
     </div>
     <div class="project-grid">
       <a class="project-card" href="case-studies/evolve.html">
-        <div class="project-media"><video src="assets/work/evolve.mp4" poster="assets/work/evolve-poster.jpg" autoplay loop muted playsinline></video></div>
+        <div class="project-media"><video src="assets/work/evolve.mp4" poster="assets/work/evolve-poster.jpg" muted playsinline preload="auto"></video></div>
         <div class="project-info">
           <div>
             <div class="work-eyebrow">01 — Stationery</div>
@@ -1351,7 +1348,7 @@
         </div>
       </a>
       <a class="project-card" href="case-studies/obi.html">
-        <div class="project-media"><video src="assets/work/obi.mp4" poster="assets/work/obi-poster.jpg" autoplay loop muted playsinline></video></div>
+        <div class="project-media"><video src="assets/work/obi.mp4" poster="assets/work/obi-poster.jpg" muted playsinline preload="auto"></video></div>
         <div class="project-info">
           <div>
             <div class="work-eyebrow">02 — Fragrance</div>
@@ -1363,7 +1360,7 @@
         </div>
       </a>
       <a class="project-card" href="case-studies/sunhouse.html">
-        <div class="project-media"><video src="assets/work/sunhouse.mp4" poster="assets/work/sunhouse-poster.jpg" autoplay loop muted playsinline></video></div>
+        <div class="project-media"><video src="assets/work/sunhouse.mp4" poster="assets/work/sunhouse-poster.jpg" muted playsinline preload="auto"></video></div>
         <div class="project-info">
           <div>
             <div class="work-eyebrow">03 — Wellness</div>
@@ -1375,7 +1372,7 @@
         </div>
       </a>
       <a class="project-card" href="websites.html">
-        <div class="project-media"><video src="assets/work/maison-ardoise.mp4" poster="assets/work/maison-ardoise-poster.jpg" autoplay loop muted playsinline aria-label="Maison Ardoise design board with the wordmark"></video></div>
+        <div class="project-media"><video src="assets/work/maison-ardoise.mp4" poster="assets/work/maison-ardoise-poster.jpg" muted playsinline preload="auto" aria-label="Maison Ardoise design board with the wordmark"></video></div>
         <div class="project-info">
           <div>
             <div class="work-eyebrow">04 — Websites</div>
@@ -1763,23 +1760,6 @@
     });
   }
 
-  /* Portfolio videos play on their own as they scroll into view (and pause when off screen).
-     Phones that block autoplay (e.g. iPhone Low Power Mode) get another try on the first touch. */
-  (function () {
-    const vids = Array.from(document.querySelectorAll('.project-media video'));
-    if (!vids.length) return;
-    vids.forEach(v => { v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.removeAttribute('controls'); });
-    const tryPlay = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) tryPlay(e.target); else e.target.pause();
-    }), { threshold: 0.25 });
-    vids.forEach(v => io.observe(v));
-    const wake = () => vids.forEach(v => {
-      const r = v.getBoundingClientRect();
-      if (v.paused && r.bottom > 0 && r.top < innerHeight) tryPlay(v);
-    });
-    ['touchstart', 'touchend', 'click'].forEach(t => document.addEventListener(t, wake, { passive: true }));
-  })();
 
   /* ---- Redesign: envelope card rises with scroll, sketch becomes emboss, inquiry links preselect ---- */
   (function () {
@@ -1821,5 +1801,6 @@
   })();
 </script>
 
+<script src="assets/js/videos.js" defer></script>
 </body>
 </html>
