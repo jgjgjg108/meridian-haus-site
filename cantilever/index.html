@@ -402,57 +402,6 @@
     text-decoration: underline;
   }
 
-  /* ---------- Material palette ---------- */
-  #materials { background: var(--ink); color: var(--concrete); }
-
-  #materials .section-title { color: #fff; }
-
-  .materials-note {
-    max-width: 56ch;
-    color: rgba(232,230,225,0.65);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.82rem;
-    letter-spacing: 0.01em;
-    line-height: 1.8;
-    margin-bottom: 50px;
-  }
-
-  .materials-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  @media (max-width: 720px) {
-    .materials-strip { grid-template-columns: 1fr; }
-  }
-
-  .material-item figure { margin: 0; }
-
-  .material-item img {
-    width: 100%;
-    aspect-ratio: 3/4;
-    object-fit: cover;
-    display: block;
-    filter: grayscale(15%);
-  }
-
-  .material-item figcaption {
-    margin-top: 16px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-    color: var(--concrete);
-  }
-
-  .material-item .material-sub {
-    display: block;
-    margin-top: 3px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-    color: rgba(232,230,225,0.55);
-  }
 
   .sheet-precedent {
     margin-top: 20px;
@@ -860,32 +809,6 @@
     </div>
   </div>
 
-</section>
-
-<section id="materials">
-  <span class="section-tag">Material Palette</span>
-  <h2 class="section-title">What the studio builds with.</h2>
-  <p class="materials-note">Reference material studies, not photographs of a specific building — the textures Cantilever draws on across the practice: board-formed concrete, weathered cedar, and oxidized steel.</p>
-  <div class="materials-strip">
-    <div class="material-item">
-      <figure>
-        <img src="https://images.unsplash.com/photo-1521459467264-802e2ef3141f?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Board-formed concrete texture">
-        <figcaption>Concrete<span class="material-sub">Board-formed, left to weather</span></figcaption>
-      </figure>
-    </div>
-    <div class="material-item">
-      <figure>
-        <img src="https://images.unsplash.com/photo-1673168777876-f7f24c104a18?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Weathered, cracked wood texture">
-        <figcaption>Cedar<span class="material-sub">Unfinished, allowed to grey</span></figcaption>
-      </figure>
-    </div>
-    <div class="material-item">
-      <figure>
-        <img src="https://images.unsplash.com/photo-1673141531671-8d8ccaaefadf?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Brushed, weathered steel texture">
-        <figcaption>Steel<span class="material-sub">Oxidized where exposure allows</span></figcaption>
-      </figure>
-    </div>
-  </div>
 </section>
 
 <section id="approach">
