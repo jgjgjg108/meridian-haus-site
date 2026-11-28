@@ -10,6 +10,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+/* ---------- Home opening: two full screens that snap into place ---------- */
+html { scroll-snap-type: y proximity; scroll-padding-top: 84px; }
+@media (min-width: 761px) { html { scroll-snap-type: y mandatory; } }
+.snap, main > .section { scroll-snap-align: start; }
+.snap { position: relative; min-height: calc(100vh - 84px); overflow: hidden; }
+
+/* hint */
+.th-hint { position: absolute; z-index: 2; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(23,22,20,.5); }
+.th-hint::after { content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: rgba(23,22,20,.35); animation: hint 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0%,100% { transform: scaleY(.3); opacity: .3; } 50% { transform: scaleY(1); opacity: 1; } }
+
+/* 2. introduction, set like the Shop the Look band */
+.op-intro { background: var(--olive); color: var(--plaster); display: flex; align-items: center; }
+.op-intro-inner { width: 100%; display: grid; gap: 26px; justify-items: start; padding-top: 56px; padding-bottom: 56px; }
+.op-intro .eyebrow { color: rgba(243,239,232,.72); }
+.op-intro h1 { font-weight: 300; font-size: clamp(3rem, 7.2vw, 6.6rem); line-height: 1.02; max-width: 15ch; }
+.op-intro .lede { color: rgba(243,239,232,.82); max-width: 36em; font-size: clamp(1.02rem, 1.3vw, 1.2rem); }
+.op-intro .op-btn { background: var(--plaster); color: var(--ink); border-color: var(--plaster); }
+.op-intro .op-btn:hover { background: transparent; color: var(--plaster); }
+.op-intro .link-underline { color: var(--plaster); }
+.op-intro > .wrap > * { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s ease; }
+.op-intro.in > .wrap > * { opacity: 1; transform: none; }
+.op-intro.in > .wrap > *:nth-child(2) { transition-delay: .12s; } .op-intro.in > .wrap > *:nth-child(3) { transition-delay: .24s; } .op-intro.in > .wrap > *:nth-child(4) { transition-delay: .36s; }
+
+/* 1. the moving light, with the name cut into the wall */
+.op-light { background: #cbbfae; }
+.th-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+.th-video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+/* computers: the name is carved into the film itself; the coded carving is only for phones */
+.wall-cut { display: none; position: absolute; z-index: 1; height: auto; overflow: visible; mix-blend-mode: hard-light; opacity: .92; }
+
+@media (max-width: 760px) {
+  .snap { min-height: calc(100vh - 64px); }
+  html { scroll-padding-top: 64px; }
+  .th-video { object-position: 88% 50%; }
+  .wall-cut { display: block; left: 7%; right: 7%; top: 14%; width: 86%; }
+}
+@media (prefers-reduced-motion: reduce) { .th-hint::after { animation: none; } .op-intro > .wrap > * { opacity: 1; transform: none; } }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -21,15 +61,51 @@
 </header>
 <main>
 
-<section class="hero">
-  <div class="hero-text">
-    <span class="eyebrow">Interior design &middot; Hudson Valley &amp; Paris</span>
-    <h1>Rooms that keep <em>their quiet.</em></h1>
-    <p class="lede">Maison Ardoise designs calm, enduring homes in plaster, oak and linen — layered slowly, made to be lived in for decades.</p>
-    <div class="hero-actions"><a href="projects.html" class="btn">View projects</a><a href="contact.html" class="link-underline">Begin an inquiry</a></div>
-  </div>
-  <div class="hero-media"><img src="images/p1-cover.jpg" alt="Double-height living room with a smoked oak stair, bouclé lounge chairs, marble floors and a black sculpture set in slate" width="1333" height="2000" class="grade"></div>
+<!-- 1. the room: daylight moving across limewash plaster, the name cut into the wall -->
+<section class="snap op-light" aria-label="Maison Ardoise">
+  <video class="th-video" muted playsinline preload="metadata" poster="images/wall-carved-poster.jpg" aria-hidden="true"></video>
+  <svg class="wall-cut" viewBox="0 0 1000 300" role="img" aria-label="Maison Ardoise">
+    <defs>
+      <!-- Cut into plaster: grey values around 50% are blended "hard-light" over the video,
+           so the groove walls darken and brighten with the real sunlight passing over them -->
+      <filter id="plasterCut" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="soft"/>
+        <feComponentTransfer in="soft" result="groove"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+        <feDiffuseLighting in="groove" surfaceScale="8" diffuseConstant="1" lighting-color="#ffffff" result="lit">
+          <feDistantLight azimuth="225" elevation="40"/>
+        </feDiffuseLighting>
+        <feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+        <feColorMatrix in="litIn" type="matrix" result="walls"
+          values=".6 0 0 0 .1  0 .6 0 0 .1  0 0 .6 0 .1  0 0 0 1 0"/>
+        <feOffset in="SourceAlpha" dx="0" dy="1.4" result="down"/>
+        <feComposite in="down" in2="SourceAlpha" operator="out" result="lipShape"/>
+        <feFlood flood-color="#d9d9d9"/>
+        <feComposite in2="lipShape" operator="in" result="lip"/>
+        <feOffset in="SourceAlpha" dx="0" dy="-1.2" result="up"/>
+        <feComposite in="up" in2="SourceAlpha" operator="out" result="topShape"/>
+        <feFlood flood-color="#3a3a3a"/>
+        <feComposite in2="topShape" operator="in" result="topShadow"/>
+        <feMerge><feMergeNode in="walls"/><feMergeNode in="topShadow"/><feMergeNode in="lip"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#plasterCut)" fill="#000">
+      <text x="500" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="400" font-size="86">Maison</text>
+      <text x="507" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="178" letter-spacing="22">ARDOISE</text>
+    </g>
+  </svg>
+  <a class="th-hint" href="#op-intro" aria-label="Continue">Scroll</a>
 </section>
+
+<!-- 2. the introduction -->
+<section class="snap op-intro" id="op-intro">
+  <div class="wrap op-intro-inner">
+    <span class="eyebrow">Interior design &middot; Hudson Valley &amp; Paris</span>
+    <h1>Rooms that keep their quiet.</h1>
+    <p class="lede">Maison Ardoise designs calm, enduring homes in plaster, oak and linen, layered slowly and made to be lived in for decades.</p>
+    <div class="hero-actions"><a href="projects.html" class="btn op-btn">View projects</a><a href="contact.html" class="link-underline">Begin an inquiry</a></div>
+  </div>
+</section>
+
 
 <section class="section">
   <div class="wrap philosophy reveal">
@@ -201,5 +277,43 @@
   </div>
 </footer>
 <script src="js/main.js"></script>
+<script>
+/* Opening: reveal the introduction; play the sunlight film while its section is on screen */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = document.querySelector('.op-intro');
+  var v = document.querySelector('.th-video');
+  var phone = innerWidth < 761;
+  if (v) {
+    if (phone) { v.poster = 'images/wall-light-poster.jpg'; v.loop = true; }   /* phone: plain wall film + coded carving, looping */
+    if (!reduce) v.src = phone ? 'video/wall-light-720.mp4' : 'video/wall-carved.mp4';  /* computer: carved film, plays once */
+  }
+  if (!('IntersectionObserver' in window)) { if (intro) intro.classList.add('in'); return; }
+  if (intro) new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { intro.classList.add('in'); o.disconnect(); } }); }, { threshold: .35 }).observe(intro);
+  /* Slow sunlight: 5s film stretched to ~8.5s. Wait until the page is really on screen,
+     and replay from the start whenever the visitor scrolls back up to it. */
+  var RATE = phone ? 1 : 0.6, timer = null;
+  function go() {
+    if (document.hidden) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (v.ended) v.currentTime = 0;
+      v.defaultPlaybackRate = v.playbackRate = RATE;
+      var q = v.play(); if (q && q.catch) q.catch(function () {});
+    }, 700);
+  }
+  if (v && !reduce) {
+    var onScreen = false;
+    v.addEventListener('loadedmetadata', function () { v.playbackRate = RATE; });
+    v.addEventListener('canplay', function () { if (onScreen && v.paused && !v.ended) go(); });
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      onScreen = e.isIntersecting;
+      if (onScreen) go(); else { clearTimeout(timer); if (!v.paused) v.pause(); }
+    }); }, { threshold: .4 }).observe(v);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && onScreen && v.paused) go(); });
+  }
+  if (v && !reduce) document.addEventListener('touchstart', function () { var r = v.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) v.play().catch(function () {}); }, { passive: true });
+})();
+</script>
 </body>
 </html>
