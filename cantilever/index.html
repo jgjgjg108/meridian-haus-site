@@ -534,6 +534,31 @@
     .nav-links { gap: 16px; }
     section { padding: 90px 6vw; }
   }
+
+  /* ---------- Snap scrolling: one sheet of the drawing set per screen ---------- */
+  html { scroll-snap-type: y proximity; }
+  section, .sheet { scroll-snap-align: start; }
+  footer { scroll-snap-align: end; }
+
+  @media (min-width: 861px) {
+    html { scroll-snap-type: y mandatory; }
+    #services, #approach, #contact {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 100px;
+      padding-bottom: 70px;
+    }
+    #services .section-title { margin-bottom: 40px; }
+    .service-card { padding: 30px 30px 34px; }
+    .service-card .card-icon { aspect-ratio: 16/7; margin-bottom: 22px; }
+    .sheet { min-height: 100vh; padding: 90px 0 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-snap-type: none; }
+  }
 </style>
 </head>
 <body>
